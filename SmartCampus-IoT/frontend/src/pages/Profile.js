@@ -41,7 +41,7 @@ function Profile() {
           return; // no token, just use localStorage data
         }
 
-        const response = await fetch("http://127.0.0.1:8000/auth/profile", {
+        const response = await fetch("/api/auth/profile", {
           headers: { Authorization: `Bearer ${token}` },
         });
 
@@ -85,7 +85,7 @@ function Profile() {
 
       // ✅ Fixed — tries both keys
       const token = localStorage.getItem("access_token") || localStorage.getItem("token");
-      const response = await fetch("http://127.0.0.1:8000/auth/profile", {
+      const response = await fetch("/api/auth/profile", {
         method: "PUT",
         headers: {
           "Content-Type": "application/json",

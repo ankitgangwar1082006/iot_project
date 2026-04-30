@@ -226,7 +226,7 @@ export const facilityAPI = {
 
   createFacility: async (facilityData) => {
     // facilityData: { name, type, building_id, floor_id?, capacity, requires_approval, description? }
-    const response = await api.post("/api/facilities/", facilityData);
+    const response = await api.post("/facilities/", facilityData);
     return response.data;
   },
 
@@ -236,38 +236,38 @@ export const facilityAPI = {
     Object.entries(filters).forEach(([key, value]) => {
       if (value) params.append(key, value);
     });
-    const response = await api.get(`/api/facilities/?${params}`);
+    const response = await api.get(`/facilities/?${params}`);
     return response.data;
   },
 
   getFacilityById: async (facilityId) => {
-    const response = await api.get(`/api/facilities/${facilityId}`);
+    const response = await api.get(`/facilities/${facilityId}`);
     return response.data;
   },
 
   updateFacility: async (facilityId, facilityData) => {
     // facilityData: { name?, type?, building_id?, floor_id?, capacity?, requires_approval?, description? }
-    const response = await api.put(`/api/facilities/${facilityId}`, facilityData);
+    const response = await api.put(`/facilities/${facilityId}`, facilityData);
     return response.data;
   },
 
   deleteFacility: async (facilityId) => {
-    const response = await api.delete(`/api/facilities/${facilityId}`);
+    const response = await api.delete(`/facilities/${facilityId}`);
     return response.data;
   },
 
   getFacilityTypes: async () => {
-    const response = await api.get("/api/facilities/config/facility-types");
+    const response = await api.get("/facilities/config/facility-types");
     return response.data;
   },
 
   getFacilityInventory: async (facilityId) => {
-    const response = await api.get(`/api/facilities/${facilityId}/inventory`);
+    const response = await api.get(`/facilities/${facilityId}/inventory`);
     return response.data;
   },
 
   createInventoryItem: async (payload) => {
-    const response = await api.post("/api/facilities/inventory", payload);
+    const response = await api.post("/facilities/inventory", payload);
     return response.data;
   },
 };
@@ -278,7 +278,7 @@ export const bookingAPI = {
 
   createBooking: async (bookingData) => {
     // bookingData: { facility_id, start_time, end_time, notes?, recurring_pattern?, occurrence_count? }
-    const response = await api.post("/api/bookings/", bookingData);
+    const response = await api.post("/bookings/", bookingData);
     return response.data;
   },
 
@@ -287,7 +287,7 @@ export const bookingAPI = {
     const params = new URLSearchParams();
     if (filters.status_filter) params.append("status_filter", filters.status_filter);
     if (filters.facility_id) params.append("facility_id", filters.facility_id);
-    const response = await api.get(`/api/bookings/?${params}`);
+    const response = await api.get(`/bookings/?${params}`);
     return response.data;
   },
 
@@ -297,29 +297,29 @@ export const bookingAPI = {
     if (filters.status_filter) params.append("status_filter", filters.status_filter);
     if (filters.facility_id) params.append("facility_id", filters.facility_id);
     if (filters.user_id) params.append("user_id", filters.user_id);
-    const response = await api.get(`/api/bookings/admin/all?${params}`);
+    const response = await api.get(`/bookings/admin/all?${params}`);
     return response.data;
   },
 
   getBookingById: async (bookingId) => {
-    const response = await api.get(`/api/bookings/${bookingId}`);
+    const response = await api.get(`/bookings/${bookingId}`);
     return response.data;
   },
 
   updateBooking: async (bookingId, bookingData) => {
     // bookingData: { start_time?, end_time?, notes? }
-    const response = await api.put(`/api/bookings/${bookingId}`, bookingData);
+    const response = await api.put(`/bookings/${bookingId}`, bookingData);
     return response.data;
   },
 
   cancelBooking: async (bookingId) => {
-    const response = await api.delete(`/api/bookings/${bookingId}`);
+    const response = await api.delete(`/bookings/${bookingId}`);
     return response.data;
   },
 
   checkFacilityAvailability: async (facilityId, date) => {
     // date format: "YYYY-MM-DD"
-    const response = await api.get(`/api/bookings/facility/${facilityId}/availability?date=${date}`);
+    const response = await api.get(`/bookings/facility/${facilityId}/availability?date=${date}`);
     return response.data;
   },
 
@@ -329,7 +329,7 @@ export const bookingAPI = {
     params.append("facility_id", facilityId);
     params.append("start_time", startTime.toISOString());
     params.append("end_time", endTime.toISOString());
-    const response = await api.post(`/api/bookings/check-conflict?${params}`);
+    const response = await api.post(`/bookings/check-conflict?${params}`);
     return response.data;
   },
 };
@@ -342,29 +342,29 @@ export const approvalAPI = {
     // filters: { facility_id? }
     const params = new URLSearchParams();
     if (filters.facility_id) params.append("facility_id", filters.facility_id);
-    const response = await api.get(`/api/admin/pending-approvals?${params}`);
+    const response = await api.get(`/admin/pending-approvals?${params}`);
     return response.data;
   },
 
   getPendingApprovalsCount: async () => {
-    const response = await api.get("/api/admin/pending-approvals/count");
+    const response = await api.get("/admin/pending-approvals/count");
     return response.data;
   },
 
   approveBooking: async (bookingId, data = {}) => {
     // data: { reason? }
-    const response = await api.post(`/api/admin/bookings/${bookingId}/approve`, data);
+    const response = await api.post(`/admin/bookings/${bookingId}/approve`, data);
     return response.data;
   },
 
   rejectBooking: async (bookingId, data = {}) => {
     // data: { reason? }
-    const response = await api.post(`/api/admin/bookings/${bookingId}/reject`, data);
+    const response = await api.post(`/admin/bookings/${bookingId}/reject`, data);
     return response.data;
   },
 
   getBookingApproval: async (bookingId) => {
-    const response = await api.get(`/api/admin/bookings/${bookingId}/approval`);
+    const response = await api.get(`/admin/bookings/${bookingId}/approval`);
     return response.data;
   },
 
@@ -373,7 +373,7 @@ export const approvalAPI = {
     const params = new URLSearchParams();
     params.append("status", status);
     if (filters.facility_id) params.append("facility_id", filters.facility_id);
-    const response = await api.get(`/api/admin/approvals/by-status?${params}`);
+    const response = await api.get(`/admin/approvals/by-status?${params}`);
     return response.data;
   },
 };

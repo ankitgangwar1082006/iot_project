@@ -435,7 +435,7 @@ function ProfileTab({ profileName, profileEmail, onProfileUpdate }) {
 
       /* ✅ FIXED - correct token key */
       const token = localStorage.getItem("access_token") || localStorage.getItem("token");
-      const res = await fetch("http://127.0.0.1:8000/auth/profile", {
+      const res = await fetch("/api/auth/profile", {
         method: "PUT",
         headers: {
           "Content-Type": "application/json",
@@ -538,7 +538,7 @@ function PasswordTab() {
     try {
       /* ✅ FIXED - correct token key */
       const token = localStorage.getItem("access_token") || localStorage.getItem("token");
-      const res = await fetch("http://127.0.0.1:8000/auth/change-password", {
+      const res = await fetch("/api/auth/change-password", {
         method: "POST",
         headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
         body: JSON.stringify({ current_password: current, new_password: next }),
