@@ -12,7 +12,7 @@ from app.routes_booking import router as booking_router
 from app.routes_approval import router as approval_router
 import hashlib
 
-app = FastAPI(title="Backend API", version="1.0.0")
+app = FastAPI(title="Backend API", version="1.0.0", root_path="/api")
 
 # Add CORS middleware
 app.add_middleware(
